@@ -1,0 +1,7 @@
+node_modules/
+*.db
+*.db-journal
+.env
+backend/*.db-shm
+backend/*.db-wal
+backend/node_modules/

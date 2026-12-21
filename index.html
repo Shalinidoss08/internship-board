@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internships | Tarang Learning Collective</title>
+  <meta name="description" content="Search and filter internships at Tarang Learning Collective.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to internships</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <p class="brand"><img src="assets/logo.svg" alt="" width="36" height="36">Tarang Learning Collective</p>
+      <nav aria-label="Main"><a href="#search">Search</a><a href="#results">Internships</a><a href="#about">About</a></nav>
+    </div>
+    <div class="wrap hero">
+      <h1>Find your internship</h1>
+      <p>Remote, hybrid and on-site roles for students. Search by role or skill.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="search" class="filters" role="search" aria-label="Filter internships" novalidate>
+      <div class="field search">
+        <label for="q">Search by role or skill</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. SQL, Figma, writer">
+      </div>
+      <div class="field">
+        <label for="domain">Domain</label>
+        <select id="domain" name="domain"><option value="all">All domains</option></select>
+      </div>
+      <fieldset class="field modes">
+        <legend>Work mode</legend>
+        <label><input type="radio" name="mode" value="all" checked><span>Any</span></label>
+        <label><input type="radio" name="mode" value="Remote"><span>Remote</span></label>
+        <label><input type="radio" name="mode" value="Hybrid"><span>Hybrid</span></label>
+        <label><input type="radio" name="mode" value="On-site"><span>On-site</span></label>
+      </fieldset>
+      <button type="button" id="clear" class="btn secondary">Clear filters</button>
+    </form>
+
+    <p id="count" class="count" aria-live="polite"></p>
+
+    <section id="results" aria-labelledby="results-heading" tabindex="-1">
+      <h2 id="results-heading" class="visually-hidden">Results</h2>
+      <div id="state" class="state" role="status" hidden></div>
+      <ul id="list" class="cards"></ul>
+    </section>
+    <noscript><p class="state">Turn on JavaScript to see the internships.</p></noscript>
+  </main>
+
+  <template id="card-template">
+    <li class="card">
+      <p class="domain"></p>
+      <h3></h3>
+      <p class="meta"></p>
+      <ul class="skills" aria-label="Skills"></ul>
+      <p class="openings"></p>
+      <p class="deadline"></p>
+      <button type="button" class="btn details-btn" aria-haspopup="dialog">View details</button>
+    </li>
+  </template>
+
+  <dialog id="details" aria-labelledby="d-title">
+    <div class="d-head">
+      <h2 id="d-title"></h2>
+      <button type="button" id="close" class="btn secondary">Close</button>
+    </div>
+    <p id="d-summary"></p>
+    <dl id="d-facts"></dl>
+    <h3>Skills</h3>
+    <ul id="d-skills" class="skills"></ul>
+  </dialog>
+
+  <footer id="about" class="site-footer">
+    <div class="wrap">
+      <p>Tarang Learning Collective runs free learning programmes and takes interns in eight areas.</p>
+      <p>Fictional organisation and data for an EdVyro practice task.</p>
+    </div>
+  </footer>
+
+  <script src="filter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
