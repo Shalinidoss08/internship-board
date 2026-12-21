@@ -177,3 +177,4 @@ All CRUD operations, pagination, input validation and safe server error handling
 
 ### Limits
 There is no login, so anyone who can reach the API can change data. It listens on this computer only by default. Add authentication before putting it online. GitHub Pages and Netlify static hosting serve the frontend but do not run this API.
+Live Demo: https://stunning-beijinho-d3776f.netlify.app
