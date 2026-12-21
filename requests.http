@@ -1,0 +1,53 @@
+# Sample requests for the VS Code "REST Client" extension. Run `npm start` first, then click "Send Request".
+@api = http://localhost:3000/api/internships
+
+### List (page 1, 5 per page)
+GET {{api}}?page=1&limit=5
+
+### Details
+GET {{api}}/INT-101
+
+### Create
+POST {{api}}
+Content-Type: application/json
+
+{
+  "title": "QA Intern",
+  "domain": "Full Stack Development",
+  "mode": "Remote",
+  "location": "India",
+  "skills": ["Testing", "JavaScript"],
+  "openings": 2,
+  "team": "Learning Platform",
+  "summary": "Test new features and report bugs clearly.",
+  "duration_weeks": 8,
+  "apply_by": "2027-03-01"
+}
+
+### Update (all fields are required). Use the ID returned by Create.
+PUT {{api}}/INT-125
+Content-Type: application/json
+
+{
+  "title": "QA Intern",
+  "domain": "Full Stack Development",
+  "mode": "Hybrid",
+  "location": "Chennai",
+  "skills": ["Testing", "JavaScript"],
+  "openings": 3,
+  "team": "Learning Platform",
+  "summary": "Test new features and report bugs clearly.",
+  "duration_weeks": 8,
+  "apply_by": "2027-03-01",
+  "applications_open": true,
+  "organisation": "Tarang Learning Collective"
+}
+
+### Delete
+DELETE {{api}}/INT-125
+
+### Validation error
+POST {{api}}
+Content-Type: application/json
+
+{ "title": "" }
